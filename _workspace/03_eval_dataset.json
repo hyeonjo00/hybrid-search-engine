@@ -1,0 +1,140 @@
+{
+  "corpus_fingerprint": "f73a4231eb2260dd10157aa3f1fe60cbcb450ed02c77eeabbfd454f5717aef3e",
+  "documents": [
+    "Python is a popular high-level programming language.",
+    "Machine learning models can classify images and text.",
+    "Sentence transformers produce dense vector embeddings.",
+    "TF-IDF is a classic statistic for information retrieval.",
+    "Cats are small, furry, domesticated mammals.",
+    "Neural networks are trained using backpropagation.",
+    "Search engines rank documents by relevance to a query.",
+    "Cosine similarity measures the angle between two vectors.",
+    "The Eiffel Tower is a wrought-iron landmark in Paris.",
+    "Coffee is brewed from roasted coffee beans."
+  ],
+  "queries": [
+    {
+      "id": "q001",
+      "text": "cosine similarity between vectors",
+      "relevant": [
+        7
+      ],
+      "type": "exact"
+    },
+    {
+      "id": "q002",
+      "text": "Eiffel Tower Paris landmark",
+      "relevant": [
+        8
+      ],
+      "type": "exact"
+    },
+    {
+      "id": "q003",
+      "text": "TF-IDF information retrieval",
+      "relevant": [
+        3
+      ],
+      "type": "exact"
+    },
+    {
+      "id": "q004",
+      "text": "sentence transformers embeddings",
+      "relevant": [
+        2
+      ],
+      "type": "exact"
+    },
+    {
+      "id": "q005",
+      "text": "how do search engines rank results?",
+      "relevant": [
+        6
+      ],
+      "type": "paraphrase"
+    },
+    {
+      "id": "q006",
+      "text": "deep learning with neural nets",
+      "relevant": [
+        5
+      ],
+      "type": "paraphrase"
+    },
+    {
+      "id": "q007",
+      "text": "vector embeddings for text",
+      "relevant": [
+        2
+      ],
+      "type": "paraphrase"
+    },
+    {
+      "id": "q008",
+      "text": "classifying pictures using AI",
+      "relevant": [
+        1
+      ],
+      "type": "paraphrase"
+    },
+    {
+      "id": "q009",
+      "text": "brewing a cup of coffee",
+      "relevant": [
+        9
+      ],
+      "type": "paraphrase"
+    },
+    {
+      "id": "q010",
+      "text": "domestic feline pets",
+      "relevant": [
+        4
+      ],
+      "type": "paraphrase"
+    },
+    {
+      "id": "q011",
+      "text": "scripting language for beginners",
+      "relevant": [
+        0
+      ],
+      "type": "conceptual"
+    },
+    {
+      "id": "q012",
+      "text": "angle between two vectors",
+      "relevant": [
+        7
+      ],
+      "type": "boundary"
+    },
+    {
+      "id": "q013",
+      "text": "document ranking by relevance",
+      "relevant": [
+        6,
+        3
+      ],
+      "type": "multi"
+    },
+    {
+      "id": "q014",
+      "text": "training machine learning models",
+      "relevant": [
+        5,
+        1
+      ],
+      "type": "multi"
+    },
+    {
+      "id": "q015",
+      "text": "representing text as vectors",
+      "relevant": [
+        2,
+        7
+      ],
+      "type": "multi"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import rank_bm25; print\\(rank_bm25.__version__ if hasattr\\(rank_bm25, '__version__'\\) else 'ok'\\)\")",
+      "Bash(pip install *)",
+      "Bash(python -c \"from bm25_search import BM25Searcher; s = BM25Searcher\\(\\).fit\\(['hello world', 'python programming', 'cat dog']\\); print\\(s.top_k\\('python', k=2\\)\\)\")",
+      "Bash(python -m pytest -q -m \"not slow\")",
+      "Bash(python -c \"import sklearn; print\\(sklearn.__version__\\)\")",
+      "Bash(python -c \"import sentence_transformers; print\\(sentence_transformers.__version__\\)\")",
+      "Bash(python main.py)",
+      "Bash(python -m pytest -q)",
+      "Bash(python -c ' *)",
+      "Bash(python _workspace/03_eval_script.py)",
+      "Bash(python -m pytest -q tests/test_semantic_cache.py::test_real_model_fit_score_top_k -m slow)",
+      "Bash(python -c \"from pathlib import Path; print\\(Path\\('preprocess.py'\\).read_text\\(encoding='utf-8'\\)\\)\")",
+      "Bash(set RUN_REAL_SEMANTIC_MODEL_TESTS=1)",
+      "Bash(cmd /c \"set RUN_REAL_SEMANTIC_MODEL_TESTS=1 && python -m pytest -q tests/test_semantic_cache.py::test_real_model_fit_score_top_k -m slow 2>&1\")",
+      "Bash(RUN_REAL_SEMANTIC_MODEL_TESTS=1 python -m pytest -q tests/test_semantic_cache.py::test_real_model_fit_score_top_k -m slow)",
+      "Bash(python -m pytest tests/test_semantic_cache.py::test_fit_populates_embeddings -xvs)",
+      "Bash(python -m pytest tests/test_semantic_cache.py -q)",
+      "Bash(wait)",
+      "Bash(python -m pytest -q -m \"not slow\" --tb=line)",
+      "Bash(python -m pytest tests/test_fixes.py::test_hybrid_require_semantic_raises_when_unavailable -xvs)",
+      "Bash(RUN_REAL_SEMANTIC_MODEL_TESTS=1 python -m pytest tests/test_semantic_cache.py::test_real_model_fit_score_top_k -m slow -xvs)",
+      "Bash(python -m pytest tests/test_subprocess_ipc.py -xvs)"
+    ]
+  }
+}
