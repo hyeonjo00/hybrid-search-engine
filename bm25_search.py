@@ -24,10 +24,10 @@ class BM25Searcher:
     """Keyword search engine backed by Okapi BM25."""
 
     def __init__(self, k1: float = 1.5, b: float = 0.75) -> None:
-        if k1 <= 0:
-            raise ValueError(f"k1 must be > 0, got {k1}")
-        if not 0 <= b <= 1:
-            raise ValueError(f"b must be in [0, 1], got {b}")
+        if not isinstance(k1, (int, float)) or np.isnan(k1) or k1 <= 0:
+            raise ValueError(f"k1 must be a finite number > 0, got {k1}")
+        if not isinstance(b, (int, float)) or np.isnan(b) or not 0 <= b <= 1:
+            raise ValueError(f"b must be a finite number in [0, 1], got {b}")
         self._k1 = float(k1)
         self._b = float(b)
         self._bm25: BM25Okapi | None = None

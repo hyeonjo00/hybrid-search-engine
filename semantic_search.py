@@ -337,7 +337,7 @@ class _SubprocessWorker:
                 [sys.executable, "-u", "-m", "_model_loader"],
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
                 bufsize=0,
                 cwd=cwd,
             )
@@ -431,7 +431,7 @@ class _SubprocessWorker:
             raw = base64.b64decode(result["embeddings_b64"])
             dtype = np.dtype(result["dtype"])
             shape = tuple(int(x) for x in result["shape"])
-        except (KeyError, ValueError) as exc:
+        except (KeyError, ValueError, TypeError) as exc:
             raise WorkerError(f"bad encode response: {exc}") from exc
         arr = np.frombuffer(raw, dtype=dtype).reshape(shape).copy()
         return arr
@@ -576,7 +576,10 @@ class _SubprocessWorker:
                 raise WorkerError(
                     f"token length count mismatch: sent {len(texts)}, got {len(lengths)}"
                 )
-            return [int(x) for x in lengths]
+            try:
+                return [int(x) for x in lengths]
+            except (TypeError, ValueError) as exc:
+                raise WorkerError(f"bad token length value: {exc}") from exc
         finally:
             for path in (in_path, out_path):
                 if path is not None:
@@ -1068,7 +1071,7 @@ class SemanticSearcher:
             self._write_cache(fingerprint, meta, self._embeddings)
         except TimeoutError as exc:
             logger.warning("Embedding cache write skipped after lock timeout: %s", exc)
-        except OSError as exc:
+        except Exception as exc:  # noqa: BLE001
             logger.warning("Embedding cache write failed; continuing without cache: %s", exc)
 
         return self
